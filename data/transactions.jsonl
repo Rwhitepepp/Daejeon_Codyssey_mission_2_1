@@ -1,0 +1,4 @@
+{"id": "TX-000002", "date": "2026-01-15", "type": "expense", "amount": 15000, "category": "food", "memo": "lunch", "tags": ["lunch", "meal"]}
+{"id": "TX-000003", "date": "2026-01-15", "type": "expense", "amount": 18000, "category": "food", "memo": "저녁", "tags": ["lunch", "meal"]}
+{"id": "TX-000004", "date": "2026-01-15", "type": "expense", "amount": 15000, "category": "food", "memo": "lunch", "tags": ["lunch", "meal"]}
+{"id": "TX-000005", "date": "2026-12-21", "type": "income", "amount": 10000, "category": "food", "memo": "", "tags": []}
