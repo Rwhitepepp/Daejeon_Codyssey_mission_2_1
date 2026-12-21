@@ -33,3 +33,9 @@ class Transaction:
             memo=str(data.get("memo", "")),
             tags=[str(tag) for tag in raw_tags],
         )
+
+
+@dataclass(frozen=True)
+class ImportResult:
+    processed: int
+    skipped: int
