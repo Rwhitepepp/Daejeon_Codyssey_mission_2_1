@@ -10,6 +10,7 @@ class Transaction:
    category: str
    memo: str = ""
    tags: list[str] = field(default_factory=list)
+   recurring_rule_id: str | None = None
 
    def to_dict(self) -> dict[str, Any]:
       return asdict(self) #self를 dict[문자열, Any] 형태로 변환.
@@ -24,6 +25,34 @@ class Transaction:
          category=str(data["category"]),
          memo=str(data.get("memo", "")),
          tags=list(data.get("tags", [])),
+         recurring_rule_id=data.get("recurring_rule_id"),
       )
 
+
+@dataclass
+class RecurringTransactionRule:
+   id: str
+   start_month: str
+   day: int
+   type: str
+   amount: int
+   category: str
+   memo: str = ""
+   tags: list[str] = field(default_factory=list)
+
+   def to_dict(self) -> dict[str, Any]:
+      return asdict(self)
+
+   @classmethod
+   def from_dict(cls, data: dict[str, Any]) -> "RecurringTransactionRule":
+      return cls(
+         id=str(data["id"]),
+         start_month=str(data["start_month"]),
+         day=int(data["day"]),
+         type=str(data["type"]),
+         amount=int(data["amount"]),
+         category=str(data["category"]),
+         memo=str(data.get("memo", "")),
+         tags=list(data.get("tags", [])),
+      )
 

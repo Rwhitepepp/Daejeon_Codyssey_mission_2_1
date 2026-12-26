@@ -18,7 +18,7 @@ def handle_cli_errors(func: Callable[..., Any]) -> Callable[..., Any]: #...은 A
          print("\n[중단] 사용자에 의하여 작업이 종료되었습니다.", file=sys.stderr)
          return 130 #사용자로 인해 종료되었다는 의미의 return 0
       except Exception as e: #코드로 인한 오류 발생 시.
-         print("\n[중단] 사용자에 의해 작업이 취소되었습니다.", file=sys.stderr)
+         print(f"\n[오류] 예상치 못한 문제가 발생했습니다: {e}", file=sys.stderr)
          print("[힌트] 입력값이나 데이터 파일 상태를 확인하세요.", file=sys.stderr)
          return 1
    return wrapper #handle 함수의 반환값을 wrapper로 정의.
