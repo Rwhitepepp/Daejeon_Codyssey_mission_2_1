@@ -21,7 +21,7 @@ CLI는 서비스 계층을 호출하고, 서비스 계층은 모델과 저장소
 
 ## 실행 예
 
-```text
+```bash
 python -m budget_app category list #categories.json 파일에 저장된 list 출력.
 python -m budget_app category add #categories.json에 새로운 카테고리 추가. 기본값은 food, transport, rent, salary, etc 임.
 python -m budget_app category remove --name old-category #카테고리 이름(여기서는 old-category)를 categories.json에서 삭제함.
@@ -45,7 +45,7 @@ python -m budget_app backup #현재 데이터 파일들을 묶어 data/backups/ 
 
 다른 저장 폴더를 쓰려면 각 명령 앞에 `--data-dir`을 지정합니다.
 
-```text
+```bash
 python -m budget_app --data-dir my-data category list # --data-dir [파일 명] 형태 문법 사용함.
 ```
 
