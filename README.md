@@ -21,23 +21,23 @@ CLI는 서비스 계층을 호출하고, 서비스 계층은 모델과 저장소
 
 ## 실행 예
 
-```bash
-python -m budget_app category list #categories.json 파일에 저장된 list 출력.
-python -m budget_app category add #categories.json에 새로운 카테고리 추가. 기본값은 food, transport, rent, salary, etc 임.
-python -m budget_app category remove --name old-category #카테고리 이름(여기서는 old-category)를 categories.json에서 삭제함.
-python -m budget_app --data-dir my-empty-wallet add #지정한 폴더(여기서는 my-empty-wallet; 지정하지 않으면 data 폴더)에 categories.json(기본값 초기화)과 transactions.jsonl을 만들고 데이터를 저장함.
-python -m budget_app list --limit 20 #list로 호출할 때, 저장된 정보를 최대 20개까지만 보여줌.
-python -m budget_app search --from 2026-12-01 --to 2026-12-31 --type expense #search는 조건에 따라 파일에 저장된 내역을 호출함. 여기서는 2026년의 12월 한달 간 거래 내역에서 지출을 검색 조건으로 함.
-python -m budget_app summary --month 2026-12 #지정된 12월 기간동안 지출, 수입, 잔액을 보여줌.
-python -m budget_app budget set --month 2026-12 --amount 500000 #월별 지출 목표를 설정함.
-python -m budget_app budget status --month 2026-12 #budget set으로 설정한 지출 목표와 실제 총지출의 차를 보여줌.
-python -m budget_app update --id TX-000001 --amount 12000 #저장한 내역에서 id가 TX-000001인 내역의 금액을 12000으로 변경함.
-python -m budget_app delete --id TX-000001 #해당 id의 거래 내역을 삭제함.
-python -m budget_app --data-dir my-data import --from my-empty-wallet.csv #지정한 csv 파일(여기서는 my-empty-wallet.csv)에 적힌 거래 내역을 지정 폴더(여기서는 my-data)의 transactions.jsonl파일에 저장함.
-python -m budget_app export --out december.csv --month 2026-12 #2026년 12월 거래 내역만 뽑아 december.csv 파일로 저장함.
-python -m budget_app export --out range.csv --from 2026-12-01 --to 2026-12-31 #지정한 기간(2026-12-01 ~ 2026-12-31)의 거래 내역을 뽑아 range.csv 파일로 저장함.
-python -m budget_app backup #현재 데이터 파일들을 묶어 data/backups/ 폴더 아래에 ZIP 백업 파일로 저장함.
-```
+| 명령어 | 설명 |
+| --- | --- |
+| `python -m budget_app category list` | `categories.json` 파일에 저장된 list 출력. |
+| `python -m budget_app category add` | `categories.json`에 새로운 카테고리 추가. 기본값은 food, transport, rent, salary, etc 임. |
+| `python -m budget_app category remove --name old-category` | 카테고리 이름(여기서는 old-category)를 `categories.json`에서 삭제함. |
+| `python -m budget_app --data-dir my-empty-wallet add` | 지정한 폴더(여기서는 my-empty-wallet; 지정하지 않으면 data 폴더)에 `categories.json`(기본값 초기화)과 `transactions.jsonl`을 만들고 데이터를 저장함. |
+| `python -m budget_app list --limit 20` | list로 호출할 때, 저장된 정보를 최대 20개까지만 보여줌. |
+| `python -m budget_app search --from 2026-12-01 --to 2026-12-31 --type expense` | search는 조건에 따라 파일에 저장된 내역을 호출함. 여기서는 2026년의 12월 한달 간 거래 내역에서 지출을 검색 조건으로 함. |
+| `python -m budget_app summary --month 2026-12` | 지정된 12월 기간동안 지출, 수입, 잔액을 보여줌. |
+| `python -m budget_app budget set --month 2026-12 --amount 500000` | 월별 지출 목표를 설정함. |
+| `python -m budget_app budget status --month 2026-12` | `budget set`으로 설정한 지출 목표와 실제 총지출의 차를 보여줌. |
+| `python -m budget_app update --id TX-000001 --amount 12000` | 저장한 내역에서 id가 TX-000001인 내역의 금액을 12000으로 변경함. |
+| `python -m budget_app delete --id TX-000001` | 해당 id의 거래 내역을 삭제함. |
+| `python -m budget_app --data-dir my-data import --from my-empty-wallet.csv` | 지정한 csv 파일(여기서는 my-empty-wallet.csv)에 적힌 거래 내역을 지정 폴더(여기서는 my-data)의 `transactions.jsonl`파일에 저장함. |
+| `python -m budget_app export --out december.csv --month 2026-12` | 2026년 12월 거래 내역만 뽑아 `december.csv` 파일로 저장함. |
+| `python -m budget_app export --out range.csv --from 2026-12-01 --to 2026-12-31` | 지정한 기간(2026-12-01 ~ 2026-12-31)의 거래 내역을 뽑아 `range.csv` 파일로 저장함. |
+| `python -m budget_app backup` | 현재 데이터 파일들을 묶어 `data/backups/` 폴더 아래에 ZIP 백업 파일로 저장함. |
 
 명령은 `-help` 또는 `--help`로 옵션 설명을 표시합니다. 거래 수정은 옵션 방식으로 고정되어 있습니다. 예: `python -m budget_app update --id TX-000001 --amount 12000 #TX-000001의 데이터 amount를 12000으로 변경`.
 
@@ -45,9 +45,9 @@ python -m budget_app backup #현재 데이터 파일들을 묶어 data/backups/ 
 
 다른 저장 폴더를 쓰려면 각 명령 앞에 `--data-dir`을 지정합니다.
 
-```bash
-python -m budget_app --data-dir my-data category list # --data-dir [파일 명] 형태 문법 사용함.
-```
+| 명령어 | 설명 |
+| --- | --- |
+| `python -m budget_app --data-dir my-data category list` | `--data-dir [파일 명]` 형태 문법 사용함. |
 
 ## 데이터 형식
 
